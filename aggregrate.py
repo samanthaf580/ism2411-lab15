@@ -1,0 +1,58 @@
+
+
+# Exercise 1
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('data/cleaned_sales.csv', parse_dates=["order_date"])
+
+region_revenue=df.groupby('region')['revenue'].sum().reset_index()
+
+region_revenue = region_revenue.sort_values(
+by='revenue', ascending=False
+)
+
+print(region_revenue)
+
+plt.figure(figsize=(10, 6))
+plt.bar(region_revenue['region'], region_revenue['revenue'], color="steelblue")
+
+plt.title("total revenue by region")
+plt.xlabel("region")
+plt.ylabel("total revenue ($)")
+
+plt.tight_layout()
+plt.savefig("charts/q1_revenue_by_region.png")
+
+top_region = region_revenue.iloc[0]
+print(f"Top region: {top_region['region']} with $ {top_region['revenue']:,.2f}")
+
+
+# Exercise 2
+df["month"] = df["order_date"].dt.month
+monthly_revenue = df.groupby('month')['revenue'].sum().reset_index()
+plt.figure(figsize=(10, 6))
+plt.plot(monthly_revenue['month'], monthly_revenue['revenue'], marker='o', linewidth=2, color='#60a5fa')
+plt.title("Total Revenue by Month")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(range(1, 13))
+plt.tight_layout()
+plt.savefig("charts/q2_monthly_trend.png")
+
+
+average_monthly_revenue = monthly_revenue['revenue'].mean()
+peak_month = monthly_revenue.loc[monthly_revenue['revenue'].idxmax()]
+percentage_above_average = ((peak_month['revenue'] - average_monthly_revenue) / average_monthly_revenue) * 100
+print(f"peak month: {int(peak_month['month'])}")
+print(f"percentage above average: {percentage_above_average:.2f}%")
+
+
+# December had the highest monthly revenue that was 26.48 percent above the average monthly revenue
+
+
+
+# Exercise 3
+
+
+
+
