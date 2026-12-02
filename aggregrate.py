@@ -1,5 +1,9 @@
 
 
+import seaborn as sns
+
+
+
 # Exercise 1
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -12,19 +16,6 @@ by='revenue', ascending=False
 )
 
 print(region_revenue)
-
-plt.figure(figsize=(10, 6))
-plt.bar(region_revenue['region'], region_revenue['revenue'], color="steelblue")
-
-plt.title("total revenue by region")
-plt.xlabel("region")
-plt.ylabel("total revenue ($)")
-
-plt.tight_layout()
-plt.savefig("charts/q1_revenue_by_region.png")
-
-top_region = region_revenue.iloc[0]
-print(f"Top region: {top_region['region']} with $ {top_region['revenue']:,.2f}")
 
 
 # Exercise 2
@@ -84,3 +75,22 @@ plt.xticks(rotation=45)
 plt.savefig("charts/q4_custom.png")
 
 print(category_revenue)
+
+# Exercise 5
+
+plt.figure(figsize=(10, 6))
+sns.barplot(data=region_revenue, x='region', y='revenue', color='steelblue')
+plt.title('revenue by region (Seaborn)')
+plt.xlabel('region')
+plt.ylabel('total revenue ($)')
+plt.tight_layout()
+plt.savefig("charts/q5_revenue_by_region_seaborn.png")
+
+# Seaborn adds a polished style which makes the chart easier to read with less lines than matplotlib.
+
+# Exercise 6
+region_summary = df.groupby('region').agg(total_revenue=('revenue', 'sum'), order_count=('order_id', 'count')).reset_index()
+region_summary['average_order_value'] = (region_summary['total_revenue'] / region_summary['order_count'])
+print(region_summary)
+
+# The south region has the most orders with 1,465 orders and the North regoin had the highest order value of $453.996
