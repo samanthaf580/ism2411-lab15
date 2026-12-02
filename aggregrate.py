@@ -21,6 +21,10 @@ print(region_revenue)
 # Exercise 2
 df["month"] = df["order_date"].dt.month
 monthly_revenue = df.groupby('month')['revenue'].sum().reset_index()
+
+# Exercise 2: monthly revenue trend
+# Business question: which month generates the highest revenue?
+
 plt.figure(figsize=(10, 6))
 plt.plot(monthly_revenue['month'], monthly_revenue['revenue'], marker='o', linewidth=2, color='#60a5fa')
 plt.title("Total Revenue by Month")
@@ -44,6 +48,10 @@ print(f"percentage above average: {percentage_above_average:.2f}%")
 
 # Exercise 3
 
+# Exercise 3: order revenue distribution
+# Business question: what is the distribution of order revenue?
+
+
 plt.figure(figsize=(10, 6))
 plt.hist(df['revenue'], bins=20, color='lightcoral', edgecolor='black')
 plt.title("distribution of order revenue")
@@ -58,7 +66,7 @@ print(f"mean order size: ${df['revenue'].mean():,.2f}")
 # The order revenue is skewed to the right since most orders have a low revenue. A business analyst shold use the median to better
 # represent the typical order size since it is less affected by unusually high values.
 
-# Exercise 4
+# Exercise 4: average revenue by category
 
 # Business question: What product categories generate the highest average revenue per order?
 # The best chart to use to answer this question would be a bar chart because it is the easiest way to compare revenues across different products 
@@ -76,7 +84,8 @@ plt.savefig("charts/q4_custom.png")
 
 print(category_revenue)
 
-# Exercise 5
+# Exercise 5: Seaborn revenue by region
+# Business question: which product category has the highest average revenue?
 
 plt.figure(figsize=(10, 6))
 sns.barplot(data=region_revenue, x='region', y='revenue', color='steelblue')
@@ -94,3 +103,4 @@ region_summary['average_order_value'] = (region_summary['total_revenue'] / regio
 print(region_summary)
 
 # The south region has the most orders with 1,465 orders and the North regoin had the highest order value of $453.996
+
