@@ -1,4 +1,19 @@
 
+# Reflection:
+# 1. All of the charts are clear and easy to read. I think someone could definitely understand the data from the charts and state key findings
+# The only way I think the charts could be a little more clear is if I put the key finding in the title of the charts.
+
+# 2. 
+# Chart 1: The south region generated $605,454.95 in revenue, which was 28.61% above the average revenue.
+# Chart 2: December had the highest monthly revenue that was 26.48% above the average revenue.
+# Chart 3: the median order revenue was $144.99, compared to the mean of $409.32. 
+
+# 3. I feel the most difficult part of this lab was understnading the python code using different functions and analyzing the data.
+# There is a lot to remember when it comes to using the different functions and methods in python. I think I need to practice more with the different functions and methods to get a better understanding of how they work.
+
+
+
+
 
 import seaborn as sns
 
