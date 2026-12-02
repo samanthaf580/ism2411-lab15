@@ -53,6 +53,34 @@ print(f"percentage above average: {percentage_above_average:.2f}%")
 
 # Exercise 3
 
+plt.figure(figsize=(10, 6))
+plt.hist(df['revenue'], bins=20, color='lightcoral', edgecolor='black')
+plt.title("distribution of order revenue")
+plt.xlabel("order revenue ($)")
+plt.ylabel("frequency")
+plt.tight_layout()
+plt.savefig("charts/q3_revenue_distribution.png")
 
+print(f"median order size: ${df['revenue'].median():,.2f}")
+print(f"mean order size: ${df['revenue'].mean():,.2f}")
 
+# The order revenue is skewed to the right since most orders have a low revenue. A business analyst shold use the median to better
+# represent the typical order size since it is less affected by unusually high values.
 
+# Exercise 4
+
+# Business question: What product categories generate the highest average revenue per order?
+# The best chart to use to answer this question would be a bar chart because it is the easiest way to compare revenues across different products 
+
+category_revenue = df.groupby('product_category')['revenue'].mean().reset_index()
+category_revenue = category_revenue.sort_values(by='revenue', ascending=False)
+plt.figure(figsize=(10, 9))
+plt.bar(category_revenue['product_category'], category_revenue['revenue'], color='#60a5fa')
+plt.title("average revenue per order by product category")
+plt.xlabel("product category")
+plt.ylabel("average revenue ($)")
+plt.tight_layout()
+plt.xticks(rotation=45)
+plt.savefig("charts/q4_custom.png")
+
+print(category_revenue)
